@@ -1,0 +1,31 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <h2><%= site.fullName %><span>.</span></h2>
+      <p><%= site.tagline %></p>
+    </div>
+
+    <nav class="footer-links" aria-label="Footer">
+      <h3>Quick links</h3>
+      <a href="/enlist">Join Us</a>
+      <a href="/programmes">Programmes</a>
+      <a href="/about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+
+    <div class="footer-contact">
+      <h3>Get in touch</h3>
+      <p><a href="tel:<%= site.contact.phone %>"><%= site.contact.phone %></a></p>
+      <p><a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a></p>
+      <div class="socials">
+        <% site.socials.forEach(function (s) { %>
+          <a href="<%= s.url %>" aria-label="<%= s.label %>"><%= s.short %></a>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+
+  <div class="copyright">
+    <div class="container">&copy; <%= year %> <%= site.fullName %>. All rights reserved.</div>
+  </div>
+</footer>

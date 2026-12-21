@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= site.name %> | Admin Dashboard</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b2447">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a class="sidebar-brand" href="/"><span aria-hidden="true">🎓</span> <%= site.name %></a>
+        <p class="admin-label">Administration</p>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Admin">
+        <a href="#dashboard" class="active">Dashboard</a>
+        <a href="#formSection" id="addNav">Add Applicant</a>
+        <a href="#reports" class="soon" aria-disabled="true" title="Coming soon">Reports</a>
+        <a href="#settings" class="soon" aria-disabled="true" title="Coming soon">Settings</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="/">&larr; Back to Website</a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="main">
+
+      <header class="topbar">
+        <div>
+          <h1>Admissions Dashboard</h1>
+          <p>Manage student applications and admissions.</p>
+        </div>
+
+        <div class="admin-profile">
+          <span>Administrator</span>
+          <div class="avatar" aria-hidden="true">A</div>
+        </div>
+      </header>
+
+      <!-- STATISTICS -->
+      <section class="stats" id="dashboard" aria-label="Application statistics">
+        <div class="stat-card total">
+          <p>Total Applicants</p>
+          <h2 id="totalApplicants">0</h2>
+        </div>
+        <div class="stat-card pending">
+          <p>Pending Applications</p>
+          <h2 id="pendingApplicants">0</h2>
+        </div>
+        <div class="stat-card accepted">
+          <p>Accepted Applicants</p>
+          <h2 id="acceptedApplicants">0</h2>
+        </div>
+        <div class="stat-card rejected">
+          <p>Rejected Applicants</p>
+          <h2 id="rejectedApplicants">0</h2>
+        </div>
+      </section>
+
+      <!-- APPLICANT MANAGEMENT -->
+      <section class="panel" id="applicants">
+        <div class="section-heading">
+          <div>
+            <h2>Applicant Management</h2>
+            <p>View and manage all student applications.</p>
+          </div>
+          <button type="button" id="openForm" class="btn-primary">+ Add Applicant</button>
+        </div>
+
+        <div class="controls">
+          <label class="sr-only" for="searchInput">Search applicants</label>
+          <input type="search" id="searchInput" placeholder="Search name, application ID or email...">
+
+          <label class="sr-only" for="statusFilter">Filter by status</label>
+          <select id="statusFilter">
+            <option value="all">All Applicants</option>
+            <option value="pending">Pending</option>
+            <option value="accepted">Accepted</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Application ID</th>
+                <th>Applicant</th>
+                <th>Email</th>
+                <th>Programme</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="applicantTable">
+              <!-- JavaScript inserts applicants here -->
+            </tbody>
+          </table>
+          <p id="emptyMessage" class="empty-message" hidden>No applicants found.</p>
+        </div>
+      </section>
+
+      <!-- ADD / EDIT FORM -->
+      <section class="panel" id="formSection" hidden>
+        <div class="section-heading">
+          <div>
+            <h2 id="formTitle">Add New Applicant</h2>
+            <p>Enter the applicant's information below.</p>
+          </div>
+          <button type="button" id="closeForm" class="btn-secondary">&times; Close</button>
+        </div>
+
+        <form id="applicantForm">
+          <input type="hidden" id="editId">
+
+          <div class="form-grid">
+            <div>
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" required>
+            </div>
+
+            <div>
+              <label for="email">Email Address</label>
+              <input type="email" id="email" required>
+            </div>
+
+            <div>
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" required>
+            </div>
+
+            <div>
+              <label for="programme">Programme</label>
+              <select id="programme" required>
+                <option value="">Select Programme</option>
+                <% site.programmes.forEach(function (p) { %>
+                  <option value="<%= p.name %>"><%= p.name %></option>
+                <% }) %>
+              </select>
+            </div>
+
+            <div>
+              <label for="applicantStatus">Admission Status</label>
+              <select id="applicantStatus">
+                <option value="pending">Pending</option>
+                <option value="accepted">Accepted</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-buttons">
+            <button type="submit" id="saveApplicantBut" class="btn-primary">Save Applicant</button>
+            <button type="button" id="cancelForm" class="btn-secondary">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <footer class="admin-footer">
+        &copy; <%= year %> <%= site.fullName %> Admin Portal. All rights reserved.
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast-area" id="toastArea" aria-live="polite"></div>
+
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<%- include('partials/head', { title: site.name + ' | Admissions', description: 'Discover opportunities, develop your skills and become part of a community committed to excellence. Apply to ' + site.name + ' today.' }) %>
+<%- include('partials/header') %>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <p class="eyebrow">Admissions are open</p>
+        <h1>Welcome, <em>your future</em> starts here</h1>
+        <p class="lead">Discover opportunities, become your own employer, develop your skills and become part of a community committed to excellence.</p>
+        <p class="hero-note">With over <%= site.stats[1].value %> programmes and <%= site.stats[0].value %> students</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="/enlist">Join Us</a>
+          <a class="btn btn-outline-light" href="/programmes">Explore Programmes</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMISSIONS INFO -->
+  <section class="section">
+    <div class="container info-grid">
+
+      <div class="info-card">
+        <div class="notice">
+          <span class="notice-icon" aria-hidden="true">📅</span>
+          <h2>Admissions opens on <%= site.admissions.opens %> to <%= site.admissions.closes %> every year.</h2>
+        </div>
+
+        <img class="info-image" src="/images/admissions.jpg" alt="Students on campus during admissions" width="1100" height="825" loading="lazy">
+
+        <div class="contact-card" id="contact">
+          <h3>Contact Us</h3>
+          <p><strong>Phone:</strong> <a href="tel:<%= site.contact.phone %>"><%= site.contact.phone %></a></p>
+          <p><strong>Email:</strong> <a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a></p>
+        </div>
+      </div>
+
+      <div class="info-card why-card">
+        <p class="eyebrow eyebrow-dark">Why us</p>
+        <h2>Why Choose Us</h2>
+        <ul class="check-list">
+          <% site.whyChooseUs.forEach(function (item) { %>
+            <li><%= item %></li>
+          <% }) %>
+        </ul>
+        <a class="btn btn-blue" href="/about">Learn more about us</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-band" aria-label="Our numbers">
+    <div class="container stats-grid">
+      <% site.stats.forEach(function (stat) { %>
+        <div class="stat">
+          <strong><%= stat.value %></strong>
+          <span><%= stat.label %></span>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- PROGRAMMES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow eyebrow-dark">What we offer</p>
+        <h2>Explore Our Programmes</h2>
+        <p>Discover opportunities to build your future.</p>
+      </div>
+
+      <div class="card-grid three">
+        <% site.featured.forEach(function (item) { %>
+          <article class="card">
+            <h3><%= item.title %></h3>
+            <p><%= item.text %></p>
+            <a class="card-link" href="/programmes">Learn More <span aria-hidden="true">&rarr;</span></a>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION -->
+  
+
+</main>
+
+<%- include('partials/footer') %>
+<%- include('partials/foot') %>

@@ -1,0 +1,45 @@
+<%- include('partials/head', { title: 'Our Programmes | ' + site.name, description: 'Explore the programmes and courses offered at ' + site.name + '.' }) %>
+<%- include('partials/header') %>
+
+<main id="main">
+
+  <section class="section section-tint">
+    <div class="container programme-grid">
+      <% site.programmes.forEach(function (programme, index) { %>
+        <article class="programme-card">
+          <div class="programme-top">
+            <span class="programme-icon" aria-hidden="true"><%= programme.icon %></span>
+            <span class="programme-number"><%= String(index + 1).padStart(2, '0') %></span>
+          </div>
+
+          <h2><%= programme.name %></h2>
+          <p><%= programme.description %></p>
+
+          <div class="course-list">
+            <% programme.courses.forEach(function (course) { %>
+              <details class="course">
+                <summary><%= course.name %></summary>
+                <ul>
+                  <% course.modules.forEach(function (module) { %>
+                    <li><%= module %></li>
+                  <% }) %>
+                </ul>
+              </details>
+            <% }) %>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>Ready to choose your path?</h2>
+      <p>Applications are open. It only takes a few minutes.</p>
+      <a class="btn btn-gold" href="/enlist">Apply Now <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+<%- include('partials/foot') %>

@@ -1,0 +1,12 @@
+<%- include('partials/head', { title: 'Something went wrong | ' + site.name }) %>
+<%- include('partials/header') %>
+<main id="main" class="section message-page">
+  <div class="container">
+    <p class="eyebrow eyebrow-dark">Error <%= status %></p>
+    <h1>Something went wrong</h1>
+    <p>We could not complete your request. Please try again in a moment.</p>
+    <a class="btn btn-blue" href="/">Back to home</a>
+  </div>
+</main>
+<%- include('partials/footer') %>
+<%- include('partials/foot') %>

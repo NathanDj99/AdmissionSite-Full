@@ -1,0 +1,187 @@
+<%- include('partials/head', { title: 'Apply Now | ' + site.name, description: 'Start your application to ' + site.name + '. It takes about five minutes.' }) %>
+<%- include('partials/header') %>
+
+<main id="main">
+  <section class="page-head">
+    <div class="container">
+      <h1>Enlist Now</h1>
+      <p class="lead">Take the first step towards a brighter future by joining our university today.</p>
+    </div>
+  </section>
+
+  <section class="section section-tint enlist-section">
+    <div class="container enlist-container">
+
+      <!-- PROGRESS INDICATOR -->
+      <ol class="progress" aria-label="Application progress">
+        <li class="progress-step active"><span>1</span><p>Personal</p></li>
+        <li class="progress-line" aria-hidden="true"></li>
+        <li class="progress-step"><span>2</span><p>Contact</p></li>
+        <li class="progress-line" aria-hidden="true"></li>
+        <li class="progress-step"><span>3</span><p>Programme</p></li>
+        <li class="progress-line" aria-hidden="true"></li>
+        <li class="progress-step"><span>4</span><p>Documents</p></li>
+      </ol>
+
+      <div class="enlist-card" id="enlistCard">
+
+        <form action="/api/applicants" method="POST" enctype="multipart/form-data" id="enlistForm" novalidate>
+
+          <!-- STEP 1: PERSONAL INFORMATION -->
+          <div class="form-step active">
+            <h2>Personal Information</h2>
+            <p class="step-intro">Tell us a little about yourself.</p>
+
+            <div class="field">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Enter your full name" autocomplete="name" required>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" min="16" max="100" placeholder="Enter your age" inputmode="numeric" required>
+              </div>
+
+              <div class="field">
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender" required>
+                  <option value="">Select gender</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="dob">Date of Birth</label>
+              <input type="date" id="dob" name="dob" autocomplete="bday" required>
+              <p class="field-error" id="errAge" role="alert"></p>
+            </div>
+          </div>
+
+          <!-- STEP 2: CONTACT INFORMATION -->
+          <div class="form-step">
+            <h2>Contact Information</h2>
+            <p class="step-intro">Provide your current contact details.</p>
+
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="example@gmail.com" autocomplete="email" required>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" maxlength="10" inputmode="numeric" placeholder="e.g. 0241234567" autocomplete="tel" required>
+              </div>
+
+              <div class="field">
+                <label for="emergencyContact">Emergency Contact</label>
+                <input type="tel" id="emergencyContact" name="emergencyContact" maxlength="10" inputmode="numeric" placeholder="Emergency contact number" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="address">Residential Address</label>
+              <textarea id="address" name="address" placeholder="Enter your residential address" autocomplete="street-address" required></textarea>
+            </div>
+          </div>
+
+          <!-- STEP 3: PROGRAMME SELECTION -->
+          <div class="form-step">
+            <h2>Programme Selection</h2>
+            <p class="step-intro">Choose the programme and course you want to study.</p>
+
+            <div class="field">
+              <label for="programme">Select Programme</label>
+              <select id="programme" name="programme" required>
+                <option value="">Choose a programme</option>
+                <% site.programmes.forEach(function (p) { %>
+                  <option value="<%= p.name %>"><%= p.name %></option>
+                <% }) %>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="course">Select Course</label>
+              <select id="course" name="course" required>
+                <option value="">Choose a programme first</option>
+                <% site.programmes.forEach(function (p) {
+                     p.courses.forEach(function (c) { %>
+                  <option value="<%= c.name %>" data-programme="<%= p.name %>"><%= c.name %></option>
+                <% }) }) %>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="study">Preferred Study Option</label>
+              <select id="study" name="studyOption" required>
+                <option value="">Select study option</option>
+                <% site.studyOptions.forEach(function (option) { %>
+                  <option value="<%= option %>"><%= option %></option>
+                <% }) %>
+              </select>
+            </div>
+          </div>
+
+          <!-- STEP 4: DOCUMENT UPLOAD -->
+          <div class="form-step">
+            <h2>Document Submission</h2>
+            <p class="step-intro">Upload the required documents to complete your application.</p>
+
+            <div class="field">
+              <label for="identity">National ID / Passport</label>
+              <input type="file" id="identity" name="identity" accept=".pdf,.jpg,.jpeg,.png" required>
+            </div>
+
+            <div class="field">
+              <label for="certificate">Academic Certificate</label>
+              <input type="file" id="certificate" name="certificate" accept=".pdf,.jpg,.jpeg,.png" required>
+            </div>
+
+            <div class="field">
+              <label for="photo">Passport Photograph</label>
+              <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png" required>
+            </div>
+
+            <div class="document-note">
+              Accepted formats: PDF, JPG and PNG, up to 5&nbsp;MB each. Ensure your documents are clear and readable.
+            </div>
+
+            <!-- APPLICATION SUMMARY -->
+            <div class="application-summary">
+              <h3>Application Summary</h3>
+              <dl>
+                <div><dt>Name</dt><dd id="summaryName"></dd></div>
+                <div><dt>Email</dt><dd id="summaryEmail"></dd></div>
+                <div><dt>Programme</dt><dd id="summaryProgramme"></dd></div>
+                <div><dt>Course</dt><dd id="summaryCourse"></dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+
+          <!-- NAVIGATION BUTTONS -->
+          <div class="form-buttons">
+            <button type="button" class="btn btn-ghost" id="prevBtn" hidden>Previous</button>
+            <button type="button" class="btn btn-blue" id="nextBtn">Next</button>
+            <button type="submit" class="btn btn-gold" id="submitBtn" hidden>Submit Application</button>
+          </div>
+        </form>
+
+        <div class="success-panel" id="success" hidden tabindex="-1">
+          <div class="success-icon" aria-hidden="true">✔</div>
+          <h2>Submitted Successfully</h2>
+          <p>Thank you for submitting your application. We will review it and get back to you soon.</p>
+          <a class="btn btn-blue" href="/">Back to home</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+<%- include('partials/foot', { scripts: ['/js/enlist.js'] }) %>

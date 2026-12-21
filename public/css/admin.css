@@ -196,7 +196,6 @@ a {
   }
 
   .sidebar-bottom {
-    display: block;
     margin-top: auto;
     padding-top: 16px;
     border-top: 1px solid rgba(255, 255, 255, 0.12);

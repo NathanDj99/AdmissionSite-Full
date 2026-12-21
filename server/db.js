@@ -37,7 +37,7 @@ async function initDB() {
     console.log('Applicants table is ready!');
     client.release();
   } catch (error) {
-    console.error('PostgreSQL initialization error:', error.message);
+    console.error('PostgreSQL initialization error:', error);
   }
 }
 

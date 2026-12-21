@@ -106,6 +106,7 @@ a {
 
 .sidelinks{
   display: flex;
+   flex-direction: row;
   gap: 10px;
 }
 .sidebar-top {

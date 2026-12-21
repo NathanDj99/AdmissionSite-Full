@@ -109,6 +109,7 @@ a {
    flex-direction: row;
   gap: 10px;
 }
+
 .sidebar-top {
   display: flex;
   align-items: baseline;

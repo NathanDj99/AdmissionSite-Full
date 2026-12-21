@@ -4,7 +4,7 @@ const { Pool } = pkg;
 
 const pool = new Pool({
   connectionString: process.env.DB_URL,
-  ssl: process.env.DATABASE_URL ? { rejectUnauthorized: false } : false
+  ssl: process.env.DB_URL ? { rejectUnauthorized: false } : false
 });
 
 async function initDB() {

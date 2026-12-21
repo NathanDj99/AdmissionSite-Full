@@ -104,11 +104,14 @@ a {
   padding: 14px 16px;
 }
 
+.sidelinks{
+  display: flex;
+  gap: 10px;
+}
 .sidebar-top {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
 }
 
 .sidebar-brand {
@@ -157,9 +160,6 @@ a {
   cursor: not-allowed;
 }
 
-.sidebar-bottom {
-  display: none;
-}
 
 .main-content {
   padding: 18px 16px 28px;
@@ -177,8 +177,13 @@ a {
     top: 0;
     height: 100vh;
     display: flex;
-    flex-direction: column;
     padding: 26px 18px;
+    flex-direction: column;
+  }
+
+  .sidelinks{
+    display: flex;
+    flex-direction: column;
   }
 
   .sidebar-top {
@@ -197,8 +202,11 @@ a {
 
   .sidebar-bottom {
     margin-top: auto;
-    padding-top: 16px;
+    padding: 30px 5px;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
+    position: fixed;
+    bottom: 0;
+    justify-content: center;
   }
 
   .main-content {

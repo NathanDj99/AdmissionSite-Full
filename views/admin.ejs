@@ -1,14 +1,18 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= site.name %> | Admin Dashboard</title>
+  <title>
+    <%= site.name %> | Admin Dashboard
+  </title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0b2447">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/css/admin.css">
 </head>
+
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -17,20 +21,27 @@
     <!-- SIDEBAR -->
     <aside class="sidebar">
       <div class="sidebar-top">
-        <a class="sidebar-brand" href="/"><span aria-hidden="true">🎓</span> <%= site.name %></a>
+        <a class="sidebar-brand" href="/"><span aria-hidden="true">🎓</span>
+          <%= site.name %>
+        </a>
         <p class="admin-label">Administration</p>
       </div>
 
       <nav class="sidebar-nav" aria-label="Admin">
-        <a href="/admin" class="active">Dashboard</a>
-        <a href="#formSection" id="addNav">Add Applicant</a>
-        <a href="#reports" class="soon" aria-disabled="true" title="Coming soon">Reports</a>
-        <a href="#settings" class="soon" aria-disabled="true" title="Coming soon">Settings</a>
+        <div class="sidelinks">
+          <a href="/admin" class="active">Dashboard</a>
+          <a href="#formSection" id="addNav">Add Applicant</a>
+          <a href="#reports" class="soon" aria-disabled="true" title="Coming soon">Reports</a>
+          <a href="#settings" class="soon" aria-disabled="true" title="Coming soon">Settings</a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+          <a href="/">&larr; Back to Website</a>
+        </div>
       </nav>
 
-      <div class="sidebar-bottom">
-        <a href="/">&larr; Back to Website</a>
-      </div>
+
     </aside>
 
     <!-- MAIN CONTENT -->
@@ -145,8 +156,10 @@
               <select id="programme" required>
                 <option value="">Select Programme</option>
                 <% site.programmes.forEach(function (p) { %>
-                  <option value="<%= p.name %>"><%= p.name %></option>
-                <% }) %>
+                  <option value="<%= p.name %>">
+                    <%= p.name %>
+                  </option>
+                  <% }) %>
               </select>
             </div>
 
@@ -168,7 +181,8 @@
       </section>
 
       <footer class="admin-footer">
-        &copy; <%= year %> <%= site.fullName %> Admin Portal. All rights reserved.
+        &copy; <%= year %>
+          <%= site.fullName %> Admin Portal. All rights reserved.
       </footer>
     </main>
   </div>
@@ -177,4 +191,5 @@
 
   <script src="/js/admin.js" defer></script>
 </body>
+
 </html>
